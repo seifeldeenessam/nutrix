@@ -1,0 +1,38 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"ui": "tui",
+	"globalDependencies": [".env", "tsconfig.json"],
+	"globalEnv": [
+		"API_URL",
+		"DATABASE_URL",
+		"NODE_ENV",
+		"PORT",
+		"BASE_URL",
+		"JWT_SECRET",
+		"TWILIO_ACCOUNT_SID",
+		"TWILIO_CONTENT_SID",
+		"TWILIO_AUTH_TOKEN",
+		"RESEND_API_KEY",
+		"LOG_REQUESTS",
+		"EXPO_OS",
+		"EXPO_PUBLIC_API_URL"
+	],
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": [".next/**", "!.next/cache/**", "dist/**"]
+		},
+		"lint": {
+			"dependsOn": ["^lint"]
+		},
+		"compile": {
+			"dependsOn": ["^compile"]
+		},
+		"dev": {
+			"cache": false,
+			"persistent": true,
+			"interactive": true
+		}
+	}
+}

@@ -1,0 +1,33 @@
+{
+	"name": "@repo/database",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./*": "./src/*.ts"
+	},
+	"scripts": {
+		"db:generate": "prisma generate",
+		"db:migrate": "prisma migrate dev --skip-generate",
+		"db:seed": "prisma db seed",
+		"lint": "eslint --max-warnings 0",
+		"compile": "tsc --noEmit -p tsconfig.json"
+	},
+	"dependencies": {
+		"@prisma/adapter-pg": "^7.7.0",
+		"@prisma/client": "^7.7.0",
+		"@repo/lib": "workspace:*"
+	},
+	"devDependencies": {
+		"@repo/eslint-config": "workspace:*",
+		"@repo/typescript-config": "workspace:*",
+		"dotenv": "^17.2.2",
+		"prisma": "^7.7.0",
+		"tsx": "^4.21.0",
+		"typescript": "^5.9.2"
+	},
+	"peerDependencies": {
+		"zod": ">=4"
+	}
+}
