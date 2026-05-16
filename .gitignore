@@ -61,6 +61,7 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 .metro-health-check*
+.watchman-cookie-*
 
 # Generated native project folders (Expo prebuild)
 apps/mobile/ios/

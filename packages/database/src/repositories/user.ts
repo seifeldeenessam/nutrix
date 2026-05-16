@@ -1,13 +1,13 @@
 import z from 'zod';
 import { UserRole } from '../generated/enums';
 import { AdminRepository } from './admin';
+import { CoachRepository } from './coach';
 import { CustomerRepository } from './customer';
 import { GymRepository } from './gym';
-import { PersonalTrainerRepository } from './personal-trainer';
 import { StoreRepository } from './store';
 
 export class UserRepository {
-	static role = ['ADMIN', 'CUSTOMER', 'GYM', 'PERSONAL_TRAINER', 'STORE'] satisfies UserRole[];
+	static role = ['ADMIN', 'CUSTOMER', 'GYM', 'COACH', 'STORE'] satisfies UserRole[];
 
 	static get() {
 		return z.object({
@@ -22,7 +22,7 @@ export class UserRepository {
 			admin: AdminRepository.get().nullable(),
 			customer: CustomerRepository.get().nullable(),
 			gym: GymRepository.get().nullable(),
-			personalTrainer: PersonalTrainerRepository.get().nullable(),
+			coach: CoachRepository.get().nullable(),
 			store: StoreRepository.get().nullable()
 		});
 	}

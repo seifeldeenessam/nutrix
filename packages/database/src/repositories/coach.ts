@@ -1,6 +1,6 @@
 import z from 'zod';
 
-export class PersonalTrainerRepository {
+export class CoachRepository {
 	static get() {
 		return z.object({
 			id: z.uuid(),
@@ -17,5 +17,5 @@ export class PersonalTrainerRepository {
 	}
 }
 
-export type PersonalTrainer = z.infer<ReturnType<typeof PersonalTrainerRepository.get>>;
-export type PersonalTrainerCreatePayload = z.infer<ReturnType<typeof PersonalTrainerRepository.create>>;
+export type Coach = z.infer<ReturnType<typeof CoachRepository.get>>;
+export type CoachCreatePayload = z.infer<ReturnType<typeof CoachRepository.create>>;

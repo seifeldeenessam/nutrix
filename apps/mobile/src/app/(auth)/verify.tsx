@@ -11,12 +11,14 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 function getRedirectPath(user: Session['user']) {
-	let path;
-	if (user?.customer) {
+	let path = '/(onboarding)';
+
+	if (user.customer) {
 		path = '/(main-app)';
 	} else {
-		path = '/(onboarding)';
+		path = '/(onboarding)/(customer)/gender';
 	}
+
 	return path as Parameters<typeof router.replace>[0];
 }
 

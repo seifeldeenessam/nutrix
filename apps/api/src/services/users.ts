@@ -5,7 +5,7 @@ import { validateSchema } from '@repo/lib/utils';
 export class UserService {
 	constructor(private readonly client: Client) {}
 
-	private include = { admin: true, customer: true, gym: true, personalTrainer: true, store: true } satisfies Prisma.UserInclude;
+	private include = { admin: true, customer: true, gym: true, coach: true, store: true } satisfies Prisma.UserInclude;
 
 	async list(where: Prisma.UserWhereInput) {
 		return await this.client.user.findMany({ where, include: this.include });
@@ -24,8 +24,7 @@ export class UserService {
 		const data = {
 			name: payload.name,
 			email: payload.email,
-			username: payload.username,
-			customer: { create: {} }
+			username: payload.username
 		} as Prisma.UserCreateInput;
 
 		return await this.client.user.create({ data, include: this.include });

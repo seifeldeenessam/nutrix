@@ -47,7 +47,7 @@ export async function withAuthentication(req: Request, res: Response, next: Next
 			...(user.admin && { admin: user.admin.id }),
 			...(user.customer && { customer: user.customer.id }),
 			...(user.gym && { gym: user.gym.id }),
-			...(user.personalTrainer && { personalTrainer: user.personalTrainer.id }),
+			...(user.coach && { coach: user.coach.id }),
 			...(user.store && { store: user.store.id })
 		};
 

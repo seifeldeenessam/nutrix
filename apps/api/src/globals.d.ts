@@ -6,7 +6,7 @@ declare global {
 				admin?: string;
 				customer?: string;
 				gym?: string;
-				personalTrainer?: string;
+				coach?: string;
 				store?: string;
 			};
 		}

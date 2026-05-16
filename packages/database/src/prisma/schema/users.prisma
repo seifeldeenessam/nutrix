@@ -1,21 +1,24 @@
-// ─── Config ───────────────────────────────────────────────────────────────────
-generator client {
-  provider = "prisma-client"
-  output   = "../generated"
-}
-
-datasource db {
-  provider = "postgresql"
-}
-
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
 enum UserRole {
   ADMIN
   CUSTOMER
+  COACH
   GYM
-  PERSONAL_TRAINER
   STORE
+}
+
+enum CustomerGender {
+  MALE
+  FEMALE
+}
+
+enum CustomerActivityLevel {
+  SEDENTARY
+  LIGHTLY_ACTIVE
+  MODERATELY_ACTIVE
+  VERY_ACTIVE
+  EXTREMELY_ACTIVE
 }
 
 // ─── Models ───────────────────────────────────────────────────────────────────
@@ -32,16 +35,15 @@ model User {
   avatar   String?  @map("avatar")
 
   // Relation fields
-  admin           Admin?
-  customer        Customer?
-  gym             Gym?
-  personalTrainer PersonalTrainer?
-  store           Store?
+  admin    Admin?
+  customer Customer?
+  coach    Coach?
+  gym      Gym?
+  store    Store?
 
   // Timestamps
-  createdAt      DateTime @default(now()) @map("created_at")
-  updatedAt      DateTime @updatedAt @map("updated_at")
-  verificationId String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   // Attributes
   @@map("users")
@@ -70,10 +72,20 @@ model Customer {
   id String @id @default(uuid()) @map("id")
 
   // Own fields
-  userId String @unique @map("user_id")
+  height        Float                 @map("height")
+  weight        Float                 @map("weight")
+  bmi           Float                 @map("bmi")
+  birthdate     DateTime              @map("birthdate")
+  gender        CustomerGender        @map("gender")
+  activityLevel CustomerActivityLevel @map("activity_level")
+  latitude      Float?                @map("latitude")
+  longitude     Float?                @map("longitude")
+  userId        String                @unique @map("user_id")
 
   // Relation fields
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nutrition Nutrition?
+  physique  Physique?
 
   // Timestamps
   createdAt DateTime @default(now()) @map("created_at")
@@ -101,7 +113,7 @@ model Gym {
   @@map("gyms")
 }
 
-model PersonalTrainer {
+model Coach {
   // Primary key
   id String @id @default(uuid()) @map("id")
 
@@ -116,7 +128,7 @@ model PersonalTrainer {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   // Attributes
-  @@map("personal_trainers")
+  @@map("coaches")
 }
 
 model Store {
@@ -135,20 +147,4 @@ model Store {
 
   // Attributes
   @@map("stores")
-}
-
-model Verification {
-  // Primary key
-  id String @id @default(uuid()) @map("id")
-
-  // Own fields
-  token     String   @map("token")
-  expiresAt DateTime @map("expires_at")
-
-  // Timestamps
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  // Attributes
-  @@map("verifications")
 }

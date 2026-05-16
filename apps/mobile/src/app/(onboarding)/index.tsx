@@ -13,13 +13,13 @@ export default function OnboardingScreen() {
 
 	return (
 		<View style={styles.container}>
-			<ImageBackground source={require('@/assets/images/onboarding.jpg')} resizeMode="cover" style={styles.imageBackground} />
+			<ImageBackground source={require('@/assets/images/onboarding.jpg')} contentFit="cover" style={styles.imageBackground} />
 
 			<View style={[styles.contentOverlay, { paddingBottom: insets.bottom }]}>
-				<LinearGradient colors={['transparent', 'black']} style={StyleSheet.absoluteFillObject} />
+				<LinearGradient colors={['transparent', 'black']} style={StyleSheet.absoluteFill} />
 				<Text style={styles.logoText}>NUTRIX</Text>
 				<View style={styles.taglineContainer}>
-					<Text style={styles.taglineTitle}>SUCCESS IS NOT A CHOICE</Text>
+					<Text style={styles.taglineTitle}>IT'S TIME TO CHANGE</Text>
 					<Text style={styles.taglineSubtitle}>Let's get started on your fitness journey. We'll help you achieve your desired goals.</Text>
 				</View>
 				<View style={styles.actions}>
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
 		gap: 32,
 		padding: 32
 	},
-	logoText: { fontSize: 64, marginTop: 128, marginBottom: 'auto', color: colors.accent, textAlign: 'center', fontFamily: 'BebasNeue' },
+	logoText: { fontSize: 96, marginTop: 128, marginBottom: 'auto', color: colors.accent, textAlign: 'center', fontFamily: 'BebasNeue' },
 	taglineContainer: { alignItems: 'center' },
 	taglineTitle: { fontSize: 40, color: colors.white, textAlign: 'center', fontFamily: 'BebasNeue' },
 	taglineSubtitle: { color: colors.textMuted, textAlign: 'center' },
