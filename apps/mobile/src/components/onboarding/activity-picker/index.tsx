@@ -1,13 +1,12 @@
 import { Text } from '@/components/ui/text';
+import { colors } from '@/lib/tokens';
 import { CustomerActivityLevelEnum } from '@repo/database/repositories/customer';
-import React from 'react';
 import { Pressable, View } from 'react-native';
-import { IntensityBars } from './intensity-bars';
 import { ACTIVITY_LEVELS, styles } from './lib';
 
 interface Props {
 	value: string;
-	onSelect: (level: CustomerActivityLevelEnum) => void;
+	onSelect: (activityLevel: CustomerActivityLevelEnum) => void;
 }
 
 export default function ActivityPicker({ value, onSelect }: Props) {
@@ -17,10 +16,14 @@ export default function ActivityPicker({ value, onSelect }: Props) {
 				const selected = value === level.key;
 				return (
 					<Pressable key={level.key} onPress={() => onSelect(level.key as CustomerActivityLevelEnum)} style={[styles.card, selected && styles.cardSelected]}>
-						<IntensityBars count={level.bars} selected={selected} />
+						<View style={[styles.iconContainer, selected && styles.iconContainerSelected]}>
+							<level.icon size={16} color={selected ? colors.background : colors.accent} />
+						</View>
 						<View style={styles.cardText}>
-							<Text style={[styles.cardLabel, selected && styles.cardLabelSelected]}>{level.label}</Text>
-							<Text style={[styles.cardDesc, selected && styles.cardDescSelected]}>{level.desc}</Text>
+							<Text weight="semibold">{level.label}</Text>
+							<Text variant="body-sm" color="subtle">
+								{level.description}
+							</Text>
 						</View>
 					</Pressable>
 				);

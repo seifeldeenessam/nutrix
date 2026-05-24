@@ -1,14 +1,10 @@
+import { Column } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
-import { StyleSheet, View } from 'react-native';
 
 export default function NutritionTab() {
 	return (
-		<View style={styles.container}>
-			<Text variant="heading">Nutrition</Text>
-		</View>
+		<Column flex={1} align="center" justify="center">
+			<Text variant="h3">Nutrition</Text>
+		</Column>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: { flex: 1, alignItems: 'center', justifyContent: 'center' }
-});

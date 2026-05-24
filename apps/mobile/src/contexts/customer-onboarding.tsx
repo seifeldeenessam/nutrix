@@ -1,7 +1,9 @@
+import { PhysiqueGoalKind } from '@repo/database/generated/enums';
 import { CustomerActivityLevelEnum, CustomerGenderEnum } from '@repo/database/repositories/customer';
 import React from 'react';
 
 interface CustomerOnboardingData {
+	goal: PhysiqueGoalKind;
 	gender: CustomerGenderEnum;
 	birthdate: Date;
 	height: number;
@@ -26,6 +28,7 @@ function getDefaultDate() {
 const CustomerOnboardingContext = React.createContext<CustomerOnboardingContextValue | null>(null);
 
 const initialData: CustomerOnboardingData = {
+	goal: 'LOSE_WEIGHT',
 	gender: 'MALE',
 	birthdate: getDefaultDate(),
 	height: 170,

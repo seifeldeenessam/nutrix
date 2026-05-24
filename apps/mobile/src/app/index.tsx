@@ -40,7 +40,7 @@ export default function BootScreen() {
 
 	if (data.user?.role === 'CUSTOMER') {
 		if (user?.customer) return <Redirect href="/(main-app)/(tabs)" />;
-		else return <Redirect href="/(onboarding)/(customer)/gender" />;
+		else return <Redirect href="/(onboarding)/(customer)" />;
 	}
 
 	return <Redirect href="/(error)" />;

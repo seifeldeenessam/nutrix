@@ -18,7 +18,6 @@ enum CustomerActivityLevel {
   LIGHTLY_ACTIVE
   MODERATELY_ACTIVE
   VERY_ACTIVE
-  EXTREMELY_ACTIVE
 }
 
 // ─── Models ───────────────────────────────────────────────────────────────────

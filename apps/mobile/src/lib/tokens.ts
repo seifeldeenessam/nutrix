@@ -1,29 +1,29 @@
 export const colors = {
-	accent: '#FEE540',
-	accentDark: '#E8CC1F',
+	accent: '#0A0A0A',
+	accentDark: '#2A2A2A',
 
 	error: '#FF3B30',
 	success: '#34C759',
 	warning: '#FF9500',
 	info: '#007AFF',
 
-	text: '#171717',
-	textSecondary: '#5F6470CC',
-	textTertiary: '#8E8E93',
-	textMuted: '#C0C0C0',
+	text: '#0A0A0A',
+	textSecondary: '#525252',
+	textTertiary: '#737373',
+	textMuted: '#A8A8A8',
 
-	background: '#FCFCFD',
-	backgroundAlt: '#F3F5F8',
-	surface: '#E9ECF2',
-	surfaceDark: '#131515',
-	surfaceDarker: '#131313',
+	background: '#FFFFFF',
+	backgroundAlt: '#F2F2F2',
+	surface: '#FAFAFA',
+	surfaceDark: '#171717',
+	surfaceDarker: '#0A0A0A',
 
-	black: '#000000',
+	black: '#0A0A0A',
 	white: '#FFFFFF',
 
-	gray: '#8E8E98',
-	grayMid: '#B3B3BC',
-	grayLight: '#D8D8DE',
+	gray: '#737373',
+	grayMid: '#A8A8A8',
+	grayLight: '#E5E5E5',
 
-	separator: '#00000014'
+	separator: 'rgba(10,10,10,0.08)'
 };

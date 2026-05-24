@@ -35,7 +35,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 					imageWidth: 76
 				}
 			}
-		]
+		],
+		'expo-font',
+		'expo-image',
+		'expo-secure-store',
+		'expo-web-browser'
 	],
 	extra: {
 		apiUrl: process.env.API_URL

@@ -56,9 +56,16 @@ export default function Wheel({ items, selectedIndex, onIndexChange, flex }: Pro
 			>
 				{items.map((item, i) => {
 					const isSelected = i === selectedIndex;
+
 					return (
 						<View key={String(item)} style={styles.row}>
-							<Text style={[styles.rowText, isSelected ? styles.rowTextSelected : styles.rowTextOther]}>{String(item)}</Text>
+							<Text
+								variant={isSelected ? 'h3' : 'body'}
+								weight={isSelected ? 'extrabold' : 'regular'}
+								style={[styles.rowText, isSelected ? styles.rowTextSelected : styles.rowTextOther]}
+							>
+								{String(item)}
+							</Text>
 						</View>
 					);
 				})}

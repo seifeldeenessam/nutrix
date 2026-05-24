@@ -7,8 +7,8 @@ export const RULER_HEIGHT = 80;
 export const styles = StyleSheet.create({
 	wrapper: { alignItems: 'center', gap: 16 },
 	valueContainer: { flexDirection: 'row', justifyContent: 'center', alignItems: 'baseline', gap: 4 },
-	valueText: { fontFamily: 'BebasNeue', fontSize: 72 },
-	valueUnit: { fontFamily: 'BebasNeue', fontSize: 20 },
+	valueText: { fontSize: 96 },
+	valueUnit: { fontSize: 20 },
 	scrollContainer: { height: RULER_HEIGHT, position: 'relative' },
 	scroll: { flex: 1 },
 	tape: { flexDirection: 'row', alignItems: 'flex-end', gap: TICK_SPACING - 1 },

@@ -1,50 +1,22 @@
 import { colors } from '@/lib/tokens';
-import React, { useRef, useState } from 'react';
-import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from './text';
 
-type FieldState = 'default' | 'success' | 'error' | 'warning' | 'info' | 'disabled';
-type FieldVariant = 'filled' | 'outlined';
-
 interface PasscodeFieldProps {
-	state?: FieldState;
-	variant?: FieldVariant;
-	label?: string;
 	length?: number;
 	value?: string;
-	topCaption?: string | React.ReactNode;
-	bottomCaption?: string | React.ReactNode;
-	errorMessage?: string | null;
+	helperText?: string;
+	error?: string;
 	onChange?: (value: string) => void;
 	onComplete?: (value: string) => void;
 }
 
-const stateBorderColors: Record<FieldState, string> = {
-	default: colors.grayLight,
-	success: colors.success,
-	error: colors.error,
-	warning: colors.warning,
-	info: colors.info,
-	disabled: colors.grayLight
-};
-
-function Caption({ value }: { value: string | React.ReactNode }) {
-	if (typeof value === 'string')
-		return (
-			<Text variant="caption" color="muted">
-				{value}
-			</Text>
-		);
-	return <>{value}</>;
-}
-
-export function PasscodeField({ state = 'default', variant = 'filled', label, length = 6, value, topCaption, bottomCaption, errorMessage, onChange, onComplete }: PasscodeFieldProps) {
+export function PasscodeField({ length = 6, value, helperText, error, onChange, onComplete }: PasscodeFieldProps) {
 	const [digits, setDigits] = useState('');
+	const [focused, setFocused] = useState(false);
 	const inputRef = useRef<TextInput>(null);
-	const isDisabled = state === 'disabled';
-	const borderColor = stateBorderColors[state];
-	const bgColor = variant === 'filled' ? colors.surface : colors.white;
-	const displayDigits = value ?? digits;
+	const display = value ?? digits;
 
 	const handleChange = (text: string) => {
 		const cleaned = text.replace(/\D/g, '').slice(0, length);
@@ -55,72 +27,69 @@ export function PasscodeField({ state = 'default', variant = 'filled', label, le
 
 	return (
 		<View style={styles.container}>
-			{(label || topCaption) && (
-				<View style={styles.row}>
-					{label ?
-						<Text variant="caption" weight="semibold">
-							{label}
-						</Text>
-					:	<View />}
-					{topCaption ?
-						<Caption value={topCaption} />
-					:	null}
-				</View>
-			)}
-
-			<TouchableOpacity style={styles.slotsRow} onPress={() => inputRef.current?.focus()} activeOpacity={1} disabled={isDisabled}>
+			<Pressable onPress={() => inputRef.current?.focus()} style={styles.row}>
 				{Array.from({ length }, (_, i) => {
-					const isActive = displayDigits.length === i;
-					const digit = displayDigits[i] ?? '';
+					const isCurrent = focused && display.length === i;
+					const digit = display[i] ?? '';
+					const showActiveBorder = isCurrent || (focused && display.length === length && i === length - 1);
+					const showGroupGap = i === 3;
+
 					return (
-						<View
-							key={i}
-							style={[
-								styles.slot,
-								{
-									backgroundColor: bgColor,
-									borderColor: isActive ? colors.accent : borderColor,
-									borderWidth: isActive ? 2 : 1.5
-								}
-							]}
-						>
-							<Text variant="heading" weight="bold" style={{ color: colors.text }}>
-								{digit}
-							</Text>
+						<View key={i} style={[styles.cell, showGroupGap && styles.groupGap, showActiveBorder ? styles.cellActive : styles.cellResting]}>
+							<Text style={styles.digit}>{digit}</Text>
 						</View>
 					);
 				})}
-			</TouchableOpacity>
+			</Pressable>
 
-			<TextInput ref={inputRef} style={styles.hidden} value={displayDigits} onChangeText={handleChange} keyboardType="number-pad" maxLength={length} editable={!isDisabled} caretHidden />
+			<TextInput
+				ref={inputRef}
+				style={styles.hidden}
+				value={display}
+				onChangeText={handleChange}
+				onFocus={() => setFocused(true)}
+				onBlur={() => setFocused(false)}
+				keyboardType="number-pad"
+				maxLength={length}
+				caretHidden
+				autoFocus
+			/>
 
-			{(state === 'error' && errorMessage) || bottomCaption ?
-				<View style={styles.row}>
-					{state === 'error' && errorMessage ?
-						<Text variant="caption" color="error">
-							{errorMessage}
-						</Text>
-					:	<View />}
-					{bottomCaption ?
-						<Caption value={bottomCaption} />
-					:	null}
-				</View>
-			:	null}
+			{(error || helperText) && (
+				<Text variant="caption" color={error ? 'error' : 'muted'}>
+					{error ?? helperText}
+				</Text>
+			)}
 		</View>
 	);
 }
 
 const styles = StyleSheet.create({
-	container: { gap: 6 },
-	row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-	slotsRow: { flexDirection: 'row', gap: 8 },
-	slot: {
+	container: { gap: 8, width: '100%' },
+	row: { flexDirection: 'row', gap: 8 },
+	cell: {
 		flex: 1,
-		aspectRatio: 1,
-		borderRadius: 12,
+		height: 64,
+		borderRadius: 10,
+		backgroundColor: colors.surface,
 		alignItems: 'center',
-		justifyContent: 'center',
-		maxWidth: 56
+		justifyContent: 'center'
+	},
+	cellResting: {
+		borderWidth: 1.5,
+		borderColor: colors.grayLight
+	},
+	cellActive: {
+		borderWidth: 1.5,
+		borderColor: colors.text
+	},
+	groupGap: {
+		marginLeft: 8
+	},
+	digit: {
+		fontSize: 22,
+		fontWeight: '700',
+		color: colors.text
 	},
 	hidden: {
 		position: 'absolute',

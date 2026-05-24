@@ -13,12 +13,12 @@ export const BMI_SEGMENTS = [
 
 export const styles = StyleSheet.create({
 	displayContainer: { alignItems: 'center', justifyContent: 'center', gap: 4 },
-	valueText: { fontFamily: 'BebasNeue', fontSize: 72, color: colors.black, lineHeight: 72 },
-	unitText: { fontFamily: 'BebasNeue', fontSize: 20, color: colors.textSecondary },
-	bmiContainer: { backgroundColor: colors.text, padding: 16, gap: 8, borderRadius: 8, marginTop: 32 },
+	valueText: { fontSize: 72, color: colors.black },
+	unitText: { fontSize: 20, color: colors.textSecondary },
+	bmiContainer: { backgroundColor: colors.text, padding: 16, gap: 8, borderRadius: 16, marginTop: 32 },
 	bmiLabelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-	bmiValue: { fontFamily: 'BebasNeue' },
-	bmiCategory: { fontFamily: 'BebasNeue' },
+	bmiValue: {},
+	bmiCategory: {},
 	barWrapper: { position: 'relative', paddingTop: 12 },
 	indicator: {
 		position: 'absolute',

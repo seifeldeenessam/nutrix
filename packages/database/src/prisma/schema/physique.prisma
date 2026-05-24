@@ -4,6 +4,7 @@ enum PhysiqueGoalKind {
   LOSE_WEIGHT
   GAIN_WEIGHT
   MAINTAIN_WEIGHT
+  IMPROVE_ENDURANCE
 }
 
 // ─── Models ───────────────────────────────────────────────────────────────────

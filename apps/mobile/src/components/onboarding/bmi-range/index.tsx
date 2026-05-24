@@ -1,3 +1,4 @@
+import { Card } from '@/components/ui/card';
 import { Text } from '@/components/ui/text';
 import React from 'react';
 import { LayoutChangeEvent, View } from 'react-native';
@@ -18,7 +19,7 @@ export default function BMIRange({ value }: Props) {
 	}
 
 	return (
-		<View style={styles.bmiContainer}>
+		<Card>
 			<View style={styles.bmiLabelRow}>
 				<Text color="muted" style={styles.bmiValue}>
 					BMI {value.toFixed(1)}
@@ -45,6 +46,6 @@ export default function BMIRange({ value }: Props) {
 					})}
 				</View>
 			</View>
-		</View>
+		</Card>
 	);
 }

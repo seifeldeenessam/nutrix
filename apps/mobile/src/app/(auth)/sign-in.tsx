@@ -1,12 +1,11 @@
 import { Button } from '@/components/ui/button';
+import { Column } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
-import { colors } from '@/lib/tokens';
 import { AuthService } from '@/services/auth';
 import { router } from 'expo-router';
-import { ChevronLeftIcon } from 'lucide-react-native';
+import { ArrowLeftIcon } from 'lucide-react-native';
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
 
 export default function SignInScreen() {
 	const [data, setData] = React.useState({ email: '' });
@@ -21,7 +20,6 @@ export default function SignInScreen() {
 
 		try {
 			const { verificationId } = await new AuthService().initiate({ email: data.email });
-
 			router.push({ pathname: '/(auth)/verify', params: { verificationId, email: data.email } });
 		} catch (error) {
 			setError((error as Error).message);
@@ -31,45 +29,26 @@ export default function SignInScreen() {
 	}
 
 	return (
-		<View style={styles.container}>
-			<View style={styles.header}>
-				<Button onPress={() => router.back()} variant="ghost" size="icon-md" startIcon={ChevronLeftIcon} />
-				<Text weight="semibold" style={styles.headerTitle}>
-					SIGN IN
-				</Text>
-			</View>
+		<Column flex={1} gap={32}>
+			<Button onPress={() => router.back()} variant="ghost" size="icon-md" startIcon={ArrowLeftIcon} />
 
-			<View style={styles.hero}>
-				<Text variant="title" style={styles.heroText}>
-					WELCOME{'\n'}BACK
+			<Column gap={8} style={{ marginBottom: 16 }}>
+				<Text variant="overline" color="subtle">
+					WELCOME BACK
 				</Text>
-				<Text variant="caption" style={styles.heroSubtitle}>
-					Tell us who you are. We'll send a 6-digit code{'\n'}to verify your email.
+				<Text variant="h1" lineHeight={35}>
+					Sign in to your{'\n'}account
 				</Text>
-			</View>
+				<Text variant="body-sm" color="muted">
+					Pick up where you left off
+				</Text>
+			</Column>
 
-			<View style={styles.form}>
-				<TextField
-					label="Email"
-					placeholder="email@example.com"
-					state={error ? 'error' : 'default'}
-					errorMessage={error}
-					onChangeText={(text) => setData((prev) => ({ ...prev, email: text }))}
-				/>
-			</View>
+			<Column flex={1} gap={16}>
+				<TextField placeholder="email@example.com" state={error ? 'error' : 'default'} helperText={error ?? undefined} onChangeText={(text) => setData((prev) => ({ ...prev, email: text }))} />
+			</Column>
 
-			<Button onPress={handleSend} label="Continue" loading={loading} />
-		</View>
+			<Button onPress={handleSend} label="Continue" loading={loading} fullWidth />
+		</Column>
 	);
 }
-
-const styles = StyleSheet.create({
-	container: { flex: 1, gap: 32 },
-	header: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-	headerTitle: { fontWeight: '600' },
-	hero: { gap: 8, marginVertical: 16 },
-	heroText: { fontWeight: '700', color: colors.black },
-	heroSubtitle: { color: colors.textSecondary },
-	form: { flex: 1, gap: 16 },
-	errorText: { color: colors.error, marginTop: 4 }
-});

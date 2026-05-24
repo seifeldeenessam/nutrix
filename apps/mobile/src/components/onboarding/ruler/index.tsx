@@ -48,7 +48,7 @@ export function Ruler({ value, onChange, min, max, step = 1, unit, caption }: Pr
 	return (
 		<View style={styles.wrapper} onLayout={(e) => setContainerWidth(e.nativeEvent.layout.width)}>
 			<View style={styles.valueContainer}>
-				<Text weight="bold" style={styles.valueText}>
+				<Text weight="extrabold" style={styles.valueText}>
 					{value}
 				</Text>
 				{unit && (

@@ -12,7 +12,7 @@ const tabs = [
 
 export default function TabLayout() {
 	return (
-		<Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: colors.accent, tabBarStyle: { backgroundColor: colors.text } }}>
+		<Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: colors.accent }}>
 			{tabs.map((tab) => (
 				<Tabs.Screen key={tab.name} name={tab.name} options={{ title: tab.title, tabBarIcon: ({ color }) => <tab.icon color={color} /> }} />
 			))}

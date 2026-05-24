@@ -1,7 +1,8 @@
+import { Column } from '@/components/ui/layout';
 import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/stores/auth';
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export default function ProfileTab() {
 	const { clearSession } = useAuthStore();
@@ -12,12 +13,12 @@ export default function ProfileTab() {
 	};
 
 	return (
-		<View style={styles.container}>
-			<Button state="error" label="Logout" onPress={handleLogout} />
-		</View>
+		<Column flex={1} justify="center" gap={24} style={styles.container}>
+			<Button variant="outlined" label="Logout" onPress={handleLogout} />
+		</Column>
 	);
 }
 
 const styles = StyleSheet.create({
-	container: { flex: 1, justifyContent: 'center', gap: 24, paddingHorizontal: 24 }
+	container: { paddingHorizontal: 24 }
 });
