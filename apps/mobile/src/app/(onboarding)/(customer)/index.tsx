@@ -1,5 +1,7 @@
 import Layout from '@/components/onboarding/layout';
+import { Column } from '@/components/ui/layout';
 import React from 'react';
+import { ActivityIndicator } from 'react-native';
 
 const STEPS: Array<React.LazyExoticComponent<React.ComponentType>> = [
 	React.lazy(() => import('./steps/goal')),
@@ -11,6 +13,12 @@ const STEPS: Array<React.LazyExoticComponent<React.ComponentType>> = [
 	React.lazy(() => import('./steps/location')),
 	React.lazy(() => import('./steps/summary'))
 ];
+
+function FallbackSpinner() {
+	return <Column flex={1} justify='center' align='center'>
+		<ActivityIndicator />
+	</Column>
+}
 
 export default function CustomerOnboardingScreen() {
 	const [currentStep, setCurrentStep] = React.useState(0);
@@ -27,7 +35,7 @@ export default function CustomerOnboardingScreen() {
 
 	return (
 		<Layout step={currentStep} onNext={goNext} onBack={goBack} negativeAction={currentStep === 0 ? 'logout' : 'back'} hideCTA={currentStep === 7}>
-			<React.Suspense fallback={null}>
+			<React.Suspense fallback={<FallbackSpinner />}>
 				<ActiveStep />
 			</React.Suspense>
 		</Layout>
