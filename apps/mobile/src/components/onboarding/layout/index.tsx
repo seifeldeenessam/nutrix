@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { Column, Row } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import { useLogout } from '@/lib/hooks';
 import { colors } from '@/lib/tokens';
@@ -39,18 +40,18 @@ export default function Layout({ step, onNext, onBack, negativeAction, hideCTA, 
 	};
 
 	return (
-		<View style={styles.container}>
-			<View style={styles.header}>
+		<Column flex={1} gap={24}>
+			<Row align="center" gap={16}>
 				<Button onPress={handleNegativeAction} variant="outlined" size="icon-sm" startIcon={negativeAction === 'logout' ? LogOutIcon : ArrowLeftIcon} />
-				<View style={styles.progressTrack}>
+				<Row flex={1} gap={6}>
 					{Array.from({ length: TOTAL_STEPS }).map((_, i) => (
 						<View key={i} style={[styles.progressStep, i <= step && styles.progressStepActive]} />
 					))}
-				</View>
+				</Row>
 				<Button variant="text" size="icon-sm" />
-			</View>
+			</Row>
 
-			<View style={styles.hero}>
+			<Column gap={6}>
 				<Text variant="overline" color="subtle">
 					STEP {step} OF {TOTAL_STEPS}
 				</Text>
@@ -60,28 +61,21 @@ export default function Layout({ step, onNext, onBack, negativeAction, hideCTA, 
 						{STEP_INFO[step].description}
 					</Text>
 				)}
-			</View>
+			</Column>
 
-			<View style={styles.content}>{children}</View>
+			<Column flex={1} justify="space-between">{children}</Column>
 
 			{!hideCTA && (
-				<View style={styles.footer}>
+				<Column gap={12}>
 					<Button label={'Continue'} endIcon={ArrowRightIcon} onPress={onNext} fullWidth />
-				</View>
+				</Column>
 			)}
-		</View>
+		</Column>
 	);
 }
 
 const styles = StyleSheet.create({
-	container: { flex: 1, gap: 24 },
-	header: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-	progressTrack: { flex: 1, flexDirection: 'row', gap: 6 },
 	progressStep: { flex: 1, height: 3, borderRadius: 999, backgroundColor: colors.grayLight },
 	progressStepActive: { backgroundColor: colors.text },
-	hero: { gap: 6 },
 	heroText: { fontFamily: 'Manrope', fontWeight: '800', fontSize: 32, letterSpacing: -0.8, color: colors.text },
-	content: { flex: 1, justifyContent: 'space-between' },
-	footer: { gap: 12 },
-	skipPill: { alignSelf: 'center', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 999, backgroundColor: colors.surface }
 });

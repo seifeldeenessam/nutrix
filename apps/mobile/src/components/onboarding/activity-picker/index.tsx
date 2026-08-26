@@ -1,3 +1,4 @@
+import { Column } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import { colors } from '@/lib/tokens';
 import { CustomerActivityLevelEnum } from '@repo/database/repositories/customer';
@@ -11,7 +12,7 @@ interface Props {
 
 export default function ActivityPicker({ value, onSelect }: Props) {
 	return (
-		<View style={styles.form}>
+		<Column gap={12}>
 			{ACTIVITY_LEVELS.map((level) => {
 				const selected = value === level.key;
 				return (
@@ -19,15 +20,15 @@ export default function ActivityPicker({ value, onSelect }: Props) {
 						<View style={[styles.iconContainer, selected && styles.iconContainerSelected]}>
 							<level.icon size={16} color={selected ? colors.background : colors.accent} />
 						</View>
-						<View style={styles.cardText}>
+						<Column flex={1} gap={2}>
 							<Text weight="semibold">{level.label}</Text>
 							<Text variant="body-sm" color="subtle">
 								{level.description}
 							</Text>
-						</View>
+						</Column>
 					</Pressable>
 				);
 			})}
-		</View>
+		</Column>
 	);
 }

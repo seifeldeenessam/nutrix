@@ -1,5 +1,5 @@
+import { Row } from '@/components/ui/layout';
 import React from 'react';
-import { View } from 'react-native';
 import { MONTHS, styles } from './lib';
 import { buildYears, daysInMonth } from './utils';
 import Wheel from './wheel';
@@ -38,10 +38,10 @@ export default function DatePicker({ value, onChange }: Props) {
 	}, [date]);
 
 	return (
-		<View style={styles.wheelsWrapper}>
+		<Row gap={16} style={styles.wheelsWrapper}>
 			<Wheel selectedIndex={monthIndex} onIndexChange={handleMonthChange} items={MONTHS} flex={4} />
 			<Wheel selectedIndex={dayIndex} onIndexChange={handleDayChange} items={days} flex={3} />
 			<Wheel selectedIndex={yearIndex >= 0 ? yearIndex : 0} onIndexChange={handleYearChange} items={years} flex={3} />
-		</View>
+		</Row>
 	);
 }

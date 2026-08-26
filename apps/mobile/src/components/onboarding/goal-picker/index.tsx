@@ -1,3 +1,4 @@
+import { Column } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import { colors } from '@/lib/tokens';
 import { PhysiqueGoalKind } from '@repo/database/generated/enums';
@@ -11,7 +12,7 @@ interface Props {
 
 export default function GoalPicker({ value, onSelect }: Props) {
 	return (
-		<View style={styles.form}>
+		<Column gap={12}>
 			{PHYSIQUE_GOALS.map((goal) => {
 				const selected = value === goal.key;
 				return (
@@ -19,15 +20,15 @@ export default function GoalPicker({ value, onSelect }: Props) {
 						<View style={[styles.iconContainer, selected && styles.iconContainerSelected]}>
 							<goal.icon size={16} color={selected ? colors.background : colors.accent} />
 						</View>
-						<View style={styles.cardText}>
+						<Column flex={1} gap={2}>
 							<Text weight="semibold">{goal.label}</Text>
 							<Text variant="body-sm" color="subtle">
 								{goal.description}
 							</Text>
-						</View>
+						</Column>
 					</Pressable>
 				);
 			})}
-		</View>
+		</Column>
 	);
 }

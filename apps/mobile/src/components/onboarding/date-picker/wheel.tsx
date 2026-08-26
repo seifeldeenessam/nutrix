@@ -1,3 +1,4 @@
+import { Column } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import React from 'react';
 import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, View } from 'react-native';
@@ -36,7 +37,7 @@ export default function Wheel({ items, selectedIndex, onIndexChange, flex }: Pro
 	};
 
 	return (
-		<View style={[styles.wheelContainer, { flex }]}>
+		<Column flex={flex} style={styles.wheelContainer}>
 			<View style={styles.highlightBand} pointerEvents="none" />
 			<ScrollView
 				ref={scrollRef}
@@ -58,7 +59,7 @@ export default function Wheel({ items, selectedIndex, onIndexChange, flex }: Pro
 					const isSelected = i === selectedIndex;
 
 					return (
-						<View key={String(item)} style={styles.row}>
+						<Column key={String(item)} style={styles.row}>
 							<Text
 								variant={isSelected ? 'h3' : 'body'}
 								weight={isSelected ? 'extrabold' : 'regular'}
@@ -66,10 +67,10 @@ export default function Wheel({ items, selectedIndex, onIndexChange, flex }: Pro
 							>
 								{String(item)}
 							</Text>
-						</View>
+						</Column>
 					);
 				})}
 			</ScrollView>
-		</View>
+		</Column>
 	);
 }

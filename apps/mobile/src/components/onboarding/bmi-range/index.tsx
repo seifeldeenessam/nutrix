@@ -1,4 +1,5 @@
 import { Card } from '@/components/ui/card';
+import { Column, Row } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import React from 'react';
 import { LayoutChangeEvent, View } from 'react-native';
@@ -20,16 +21,16 @@ export default function BMIRange({ value }: Props) {
 
 	return (
 		<Card>
-			<View style={styles.bmiLabelRow}>
+			<Row align="center" justify="space-between">
 				<Text color="muted" style={styles.bmiValue}>
 					BMI {value.toFixed(1)}
 				</Text>
 				<Text style={[styles.bmiCategory, { color: category.color }]}>{category.label}</Text>
-			</View>
+			</Row>
 
 			<View style={styles.barWrapper} onLayout={handleBarLayout}>
 				{barWidth > 0 && <View style={[styles.indicator, { left: indicatorX - 5 }]} />}
-				<View style={styles.barRow}>
+				<Row style={styles.barRow}>
 					{BMI_SEGMENTS.map((seg, i) => {
 						const widthPct = ((seg.end - seg.start) / BMI_RANGE) * 100;
 						return (
@@ -44,7 +45,7 @@ export default function BMIRange({ value }: Props) {
 							/>
 						);
 					})}
-				</View>
+				</Row>
 			</View>
 		</Card>
 	);

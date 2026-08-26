@@ -1,3 +1,4 @@
+import { Column, Row } from '@/components/ui/layout';
 import { Text } from '@/components/ui/text';
 import React from 'react';
 import { ScrollView, View } from 'react-native';
@@ -47,7 +48,7 @@ export function Ruler({ value, onChange, min, max, step = 1, unit, caption }: Pr
 
 	return (
 		<View style={styles.wrapper} onLayout={(e) => setContainerWidth(e.nativeEvent.layout.width)}>
-			<View style={styles.valueContainer}>
+			<Row justify="center" align="baseline" gap={4}>
 				<Text weight="extrabold" style={styles.valueText}>
 					{value}
 				</Text>
@@ -56,9 +57,9 @@ export function Ruler({ value, onChange, min, max, step = 1, unit, caption }: Pr
 						{unit}
 					</Text>
 				)}
-			</View>
+			</Row>
 
-			<View style={styles.scrollContainer}>
+			<Column style={styles.scrollContainer}>
 				<View pointerEvents="none" style={styles.pointer} />
 				<ScrollView
 					ref={scrollRef}
@@ -71,14 +72,14 @@ export function Ruler({ value, onChange, min, max, step = 1, unit, caption }: Pr
 					contentContainerStyle={{ paddingHorizontal: sidePad }}
 					style={styles.scroll}
 				>
-					<View style={[styles.tape, { width: totalWidth + TICK_SPACING }]}>
+					<Row align="flex-end" gap={TICK_SPACING - 1} style={{ width: totalWidth + TICK_SPACING }}>
 						{ticks.map((i) => {
 							const h = tickHeight(i, step);
 							return <View key={i} style={[styles.tick, { height: h, marginTop: RULER_HEIGHT - h }]} />;
 						})}
-					</View>
+					</Row>
 				</ScrollView>
-			</View>
+			</Column>
 
 			{caption && (
 				<Text variant="caption" color="muted">
