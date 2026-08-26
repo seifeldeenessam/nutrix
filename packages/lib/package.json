@@ -29,6 +29,7 @@
 		"@types/multer": "^2.0.0",
 		"@types/node": "^24.9.1",
 		"@types/request-ip": "^0.0.41",
+		"eslint": "^9.38.0",
 		"tsc-alias": "^1.8.16",
 		"typescript": "^5.9.3"
 	},
