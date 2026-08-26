@@ -6,7 +6,7 @@ export function useLogout() {
 
 	const logout = () => {
 		clearSession();
-		router.replace('/(onboarding)');
+		router.replace('/');
 	};
 
 	return { logout };

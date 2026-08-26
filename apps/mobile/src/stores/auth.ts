@@ -45,7 +45,6 @@ export const useAuthStore = create<AuthState>()(
 		{
 			name: 'nutrix-auth',
 			storage: secureStorage,
-			// Only persist tokens and flags — user is always re-fetched on boot
 			partialize: (state) => ({
 				access: state.access,
 				refresh: state.refresh,

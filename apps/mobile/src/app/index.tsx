@@ -34,7 +34,7 @@ export default function BootScreen() {
 
 	if (data.loading) return <LoadingOverlay />;
 
-	if (!access || data.error) {
+	if (!access || !user || data.error) {
 		return <Redirect href="/(onboarding)" />;
 	}
 
